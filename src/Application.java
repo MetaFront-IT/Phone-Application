@@ -2,10 +2,11 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Application {
-    private final ArrayList<PhoneNumber> phoneNumberCalls = new ArrayList<PhoneNumber>();
-    private final ArrayList<Contacts> contacts = new ArrayList<Contacts>();
+    private final ArrayList<PhoneNumber> phoneNumberCalls = new ArrayList<>();
+    private final ArrayList<Contacts> contacts = new ArrayList<>();
     private final Scanner sc = new Scanner(System.in);
-//    Fake Data
+
+    //    Fake Data
     public void insertFakeData() {// Fake contacts
         contacts.add(new Contacts("9929849211", "Alice"));
         contacts.add(new Contacts("9812345678", "Bob"));
@@ -20,7 +21,8 @@ public class Application {
         phoneNumberCalls.add(new PhoneNumber("9876543210", true));
         phoneNumberCalls.add(new PhoneNumber("9123456789", false));
     }
-//    fake Date
+
+    //    fake Date
     public Application() {
         menu();
     }
@@ -53,23 +55,17 @@ public class Application {
                     phoneNumberCalls.add(calling);
                 }
                 case 3 -> {
-                    System.out.print("Phone number: ");
+                    System.out.print("Phone number Or Contact: ");
                     String callingPhoneNumber = sc.next();
                     PhoneNumber calling = new PhoneNumber(callingPhoneNumber, true);
                     phoneNumberCalls.add(calling);
                 }
-                case 4 -> {
-                    showContacts();
-                }
-                case 5 -> {
-                    showHistory();
-                }
+                case 4 -> showContacts();
+                case 5 -> showHistory();
                 case 0 -> {
                     break loop;
                 }
-                default -> {
-                    System.out.println("Invalid choice.");
-                }
+                default -> System.out.println("Invalid choice.");
             }
         }
     }
@@ -78,9 +74,16 @@ public class Application {
         System.out.println();
         System.out.println("History: ");
         int i = 0;
+        searcher:
         for (PhoneNumber phoneNumber : phoneNumberCalls) {
             i++;
-            System.out.println(i + ": "+phoneNumber);
+            for (Contacts contacts : contacts) {
+                if (contacts.getPhoneNumber().equals(phoneNumber.getPhoneNumber())) {
+                    System.out.println(i + ". " + contacts.getName() + " " + phoneNumber);
+                    continue searcher;
+                }
+            }
+            System.out.println(phoneNumber);
         }
         System.out.println();
     }
@@ -91,7 +94,7 @@ public class Application {
         int i = 0;
         for (Contacts contacts : contacts) {
             i++;
-            System.out.println(i + ": "+contacts);
+            System.out.println(i + ": " + contacts);
         }
         System.out.println();
     }

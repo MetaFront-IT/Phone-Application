@@ -1,5 +1,5 @@
 public class PhoneNumber {
-    private String phoneNumber;
+    private final String phoneNumber;
     private final boolean isIn;
 
     public PhoneNumber(String phoneNumber, boolean isIn) {
@@ -11,10 +11,6 @@ public class PhoneNumber {
         return phoneNumber;
     }
 
-    public void setPhoneNumber(String phoneNumber) {
-        this.phoneNumber = phoneNumber;
-    }
-
     public String isIn() {
         if (isIn) {
             return "In";
@@ -23,7 +19,7 @@ public class PhoneNumber {
         }
     }
 
-    public String toString(){
-        return phoneNumber + " " +  isIn();
+    public String toString() {
+        return phoneNumber + " " + isIn();
     }
 }
